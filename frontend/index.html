@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnSpace</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="auth-screen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <i class="fas fa-graduation-cap"></i>
+      <span>LearnSpace</span>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuthTab('login')">Вход</button>
+      <button class="auth-tab" onclick="switchAuthTab('register')">Регистрация</button>
+    </div>
+
+    <div id="auth-error" class="auth-error hidden"></div>
+
+    <div id="tab-login">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" id="login-email" placeholder="you@example.ru">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Пароль</label>
+        <input type="password" id="login-password" placeholder="••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="btn btn-primary btn-block" onclick="doLogin()">Войти</button>
+    </div>
+
+    <div id="tab-register" class="hidden">
+      <div class="form-group">
+        <label class="form-label">Выберите роль</label>
+        <div class="role-select" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="role-card selected" onclick="selectRole('student',this)">
+            <i class="fas fa-user-graduate"></i>
+            <strong>Студент</strong>
+            <p>Записываюсь на курсы</p>
+          </div>
+          <div class="role-card" onclick="selectRole('instructor',this)">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <strong>Препод.</strong>
+            <p>Веду курсы</p>
+          </div>
+          <div class="role-card" onclick="selectRole('admin',this)">
+            <i class="fas fa-user-shield"></i>
+            <strong>Админ</strong>
+            <p>Управляю системой</p>
+          </div>
+        </div>
+        <input type="hidden" id="reg-role" value="student">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Полное имя</label>
+        <input type="text" id="reg-name" placeholder="Иван Иванов">
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="reg-email" placeholder="you@example.ru">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Имя пользователя</label>
+          <input type="text" id="reg-username" placeholder="iivanov">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Пароль</label>
+        <input type="password" id="reg-password" placeholder="Минимум 6 символов" onkeydown="if(event.key==='Enter')doRegister()">
+      </div>
+      <button class="btn btn-primary btn-block" onclick="doRegister()">Создать аккаунт</button>
+    </div>
+  </div>
+</div>
+
+<div id="app-screen" class="app hidden">
+  <aside class="sidebar">
+    <div class="logo">
+      <i class="fas fa-graduation-cap"></i>
+      LearnSpace
+    </div>
+    <div id="nav-menu"></div>
+    <div class="nav-user">
+      <div class="user-chip">
+        <div class="avatar sm" id="nav-avatar">??</div>
+        <div class="user-info">
+          <div class="user-name" id="nav-name">—</div>
+          <div class="user-role" id="nav-role">—</div>
+        </div>
+        <button class="logout-btn" onclick="doLogout()" title="Выйти">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+  <div class="main" id="main-area"></div>
+</div>
+
+<div id="overlay" class="overlay hidden" onclick="closeModal(event)">
+  <div id="modal-box" class="modal" onclick="event.stopPropagation()"></div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
